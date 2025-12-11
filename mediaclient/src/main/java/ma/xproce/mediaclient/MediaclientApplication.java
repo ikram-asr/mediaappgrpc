@@ -7,7 +7,13 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class MediaclientApplication {
 
     public static void main(String[] args) {
+        System.out.println("Properties loaded: " +
+                MediaclientApplication.class
+                        .getClassLoader()
+                        .getResource("application.properties"));
+
         SpringApplication.run(MediaclientApplication.class, args);
+
     }
 
 }

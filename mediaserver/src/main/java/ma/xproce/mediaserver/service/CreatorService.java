@@ -1,6 +1,7 @@
 package ma.xproce.mediaserver.service;
 
 import io.grpc.stub.StreamObserver;
+import org.springframework.transaction.annotation.Transactional;
 import ma.xproce.mediaappgrpc.proto.CreatorIdRequest;
 import ma.xproce.mediaappgrpc.proto.CreatorServiceGrpc;
 import ma.xproce.mediaappgrpc.proto.VideoStream;
@@ -59,6 +60,7 @@ public class CreatorService extends CreatorServiceGrpc.CreatorServiceImplBase {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public void getCreatorVideos(CreatorIdRequest request, StreamObserver<VideoStream> responseObserver) {
         try {
             Integer creatorId = Integer.parseInt(request.getId());

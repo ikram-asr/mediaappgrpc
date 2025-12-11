@@ -7,6 +7,7 @@ import ma.xproce.mediaappgrpc.proto.Video;
 import ma.xproce.mediaappgrpc.proto.VideoStream;
 import ma.xproce.mediaclient.dto.CreatorDto;
 import ma.xproce.mediaclient.dto.VideoDto;
+import ma.xproce.mediaclient.dto.VideoStreamDto;
 import ma.xproce.mediaclient.mapper.CreatorMapper;
 import ma.xproce.mediaclient.mapper.VideoMapper;
 import net.devh.boot.grpc.client.inject.GrpcClient;
@@ -37,7 +38,7 @@ public class CreatorServiceClient {
         return creatorDto;
     }
 
-    public List<VideoDto> getCreatorVideos(String creatorId) {
+    public List<VideoDto> getCreatorVideosList(String creatorId) {
         CreatorIdRequest request = CreatorIdRequest.newBuilder()
                 .setId(creatorId)
                 .build();
@@ -46,6 +47,17 @@ public class CreatorServiceClient {
                 .map(videoMapper::fromVideoProtoToVideoDto)
                 .collect(Collectors.toList());
         return videoDtos;
+    }
+
+    public VideoStreamDto getCreatorVideos(String creatorId) {
+        CreatorIdRequest request = CreatorIdRequest.newBuilder()
+                .setId(creatorId)
+                .build();
+        VideoStream videoStream = stub.getCreatorVideos(request);
+        List<VideoDto> videoDtos = videoStream.getVideosList().stream()
+                .map(videoMapper::fromVideoProtoToVideoDto)
+                .collect(Collectors.toList());
+        return new VideoStreamDto(videoDtos);
     }
 }
 

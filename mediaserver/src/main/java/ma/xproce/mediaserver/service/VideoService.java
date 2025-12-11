@@ -13,6 +13,7 @@ import ma.xproce.mediaserver.mappers.VideoMapper;
 import net.devh.boot.grpc.server.service.GrpcService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -33,27 +34,21 @@ public class VideoService extends VideoServiceGrpc.VideoServiceImplBase {
     private CreatorMapper creatorMapper;
 
     @Override
+    @Transactional
     public void uploadVideo(UploadVideoRequest request, StreamObserver<ma.xproce.mediaappgrpc.proto.Video> responseObserver) {
         try {
-            // Convertir le Creator proto en entité ou le récupérer s'il existe
-            ma.xproce.mediaserver.dao.entities.Creator creatorEntity = creatorMapper.fromCreatorProtoToCreatorEntity(request.getCreator());
-            
-            // Chercher si le créateur existe déjà par email
-            Optional<Creator> existingCreator = creatorRepository.findAll().stream()
-                    .filter(c -> c.getEmail() != null && c.getEmail().equals(request.getCreator().getEmail()))
-                    .findFirst();
-            
-            if (existingCreator.isPresent()) {
-                creatorEntity = existingCreator.get();
-            } else {
-                // Sauvegarder le nouveau créateur
-                creatorEntity = creatorRepository.save(creatorEntity);
-            }
+            // Créer le créateur directement (pas de recherche pour éviter les problèmes de transaction)
+            Creator creatorEntity = new Creator();
+            creatorEntity.setName(request.getCreator().getName());
+            creatorEntity.setEmail(request.getCreator().getEmail());
+            creatorEntity = creatorRepository.save(creatorEntity);
 
-            // Convertir la requête en entité Video
-            Video videoEntity = videoMapper.fromVideoProtoToVideoEntity(request, creatorEntity);
-            
-            // Sauvegarder la vidéo
+            // Créer la vidéo
+            Video videoEntity = new Video();
+            videoEntity.setName(request.getTitle());
+            videoEntity.setDescription(request.getDescription());
+            videoEntity.setUrl(request.getUrl());
+            videoEntity.setCreator(creatorEntity);
             videoEntity = videoRepository.save(videoEntity);
 
             // Convertir l'entité en proto Video
@@ -63,7 +58,14 @@ public class VideoService extends VideoServiceGrpc.VideoServiceImplBase {
             responseObserver.onNext(videoProto);
             responseObserver.onCompleted();
         } catch (Exception ex) {
-            responseObserver.onError(ex);
+            // Log exception and return a proper gRPC status so client doesn't receive UNKNOWN
+            ex.printStackTrace();
+            responseObserver.onError(
+                    io.grpc.Status.INTERNAL
+                            .withDescription("Server error while uploading video: " + ex.getMessage())
+                            .withCause(ex)
+                            .asRuntimeException()
+            );
         }
     }
 
