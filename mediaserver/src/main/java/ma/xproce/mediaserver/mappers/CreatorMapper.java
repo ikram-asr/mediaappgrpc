@@ -1,31 +1,12 @@
 package ma.xproce.mediaserver.mappers;
 
 import ma.xproce.mediaserver.dao.entities.Creator;
-import ma.xproce.mediaserver.dto.CreatorDto;
-import ma.xproce.mediaserver.dto.CreatorNewDto;
+
 import org.springframework.stereotype.Component;
 
 @Component
 public class CreatorMapper {
 
-    public CreatorDto fromCreatorToCreatorDto(Creator creator) {
-        CreatorDto creatorDto = new CreatorDto();
-        creatorDto.setName(creator.getName());
-        creatorDto.setEmail(creator.getEmail());
-        return creatorDto;
-    }
-    public Creator fromCretorDtoToCreator(CreatorDto creatorDto){
-        Creator creator = new Creator();
-        creator.setName(creatorDto.getName());
-        creator.setEmail(creatorDto.getEmail());
-        return creator;
-    }
-    public Creator fromCreatorDtoNewToUser(CreatorNewDto creatorNewDto) {
-        Creator creator = new Creator();
-        creator.setName(creatorNewDto.getName());
-        creator.setEmail(creatorNewDto.getEmail());
-        return creator;
-    }
 
     public ma.xproce.mediaappgrpc.proto.Creator fromCreatorEntityToCreatorProto(Creator creatorEntity) {
         if (creatorEntity == null) return null;

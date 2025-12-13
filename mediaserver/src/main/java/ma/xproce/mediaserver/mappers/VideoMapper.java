@@ -3,8 +3,6 @@ package ma.xproce.mediaserver.mappers;
 import ma.xproce.mediaappgrpc.proto.UploadVideoRequest;
 import ma.xproce.mediaserver.dao.entities.Video;
 import ma.xproce.mediaserver.dao.entities.Creator;
-import ma.xproce.mediaserver.dto.VideoDto;
-import ma.xproce.mediaserver.dto.VideoNewDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -13,27 +11,6 @@ public class VideoMapper {
 
     @Autowired
     private CreatorMapper creatorMapper;
-
-    public VideoDto fromVideoToVideoDto(Video video) {
-        VideoDto videodto=new VideoDto();
-        videodto.setName(video.getName());
-        videodto.setDescription(video.getDescription());
-        return videodto;
-
-    }
-    public Video fromVideoDtoToVideo(VideoDto videodto) {
-        Video videod=new Video();
-        videod.setName(videodto.getName());
-        videod.setDescription(videodto.getDescription());
-        return videod;
-    }
-    public Video fromVideoDtoNewtoVideo(VideoNewDto videodtonew) {
-        Video videod=new Video();
-        videod.setName(videodtonew.getName());
-        videod.setDescription(videodtonew.getDescription());
-        videod.setUrl(videodtonew.getUrl());
-        return videod;
-    }
 
     public ma.xproce.mediaappgrpc.proto.Video fromVideoEntityToVideoProto(Video videoEntity) {
         if (videoEntity == null) return null;

@@ -57,6 +57,7 @@ public class CreatorServiceClient {
         List<VideoDto> videoDtos = videoStream.getVideosList().stream()
                 .map(videoMapper::fromVideoProtoToVideoDto)
                 .collect(Collectors.toList());
+        System.out.println("[CreatorServiceClient] fetched " + videoDtos.size() + " videos for creatorId=" + creatorId);
         return new VideoStreamDto(videoDtos);
     }
 }

@@ -35,6 +35,11 @@ public class CreatorController {
         try {
             VideoStreamDto streamDto = creatorServiceClient.getCreatorVideos(id);
             System.out.println("Creator videos retrieved: " + streamDto);
+            if (streamDto == null || streamDto.getVideos() == null) {
+                System.out.println("CreatorController: videos NULL for id=" + id);
+            } else {
+                System.out.println("CreatorController: videos size=" + streamDto.getVideos().size());
+            }
             return ResponseEntity.ok(streamDto);
         } catch (Exception ex) {
             System.err.println("Error retrieving creator videos: " + ex.getMessage());

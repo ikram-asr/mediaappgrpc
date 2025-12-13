@@ -17,6 +17,10 @@ public class VideoStreamDto {
                 '}';
     }
 
+    public List<VideoDto> getVideos() {
+        return videos;
+    }
+
     public VideoStreamDto(List<VideoDto> videos) {
         this.videos = videos;
     }

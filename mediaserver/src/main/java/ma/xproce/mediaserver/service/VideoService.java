@@ -51,6 +51,9 @@ public class VideoService extends VideoServiceGrpc.VideoServiceImplBase {
             videoEntity.setCreator(creatorEntity);
             videoEntity = videoRepository.save(videoEntity);
 
+            // Debug logging: print created IDs
+            System.out.println("[VideoService] Created Creator id=" + creatorEntity.getId() + ", Video id=" + videoEntity.getId());
+
             // Convertir l'entité en proto Video
             ma.xproce.mediaappgrpc.proto.Video videoProto = videoMapper.fromVideoEntityToVideoProto(videoEntity);
 
